@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      KuysClark Visuals — Cinematic Stories That Make People Want to Visit
+    </title>
+    <meta
+      name="description"
+      content="Premium promotional videos, drone cinematography, and visual storytelling for resorts, hotels, restaurants, real estate and brands."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="iris"><div class="ring"></div></div>
+    <div class="letterbox-bar" id="bar-top"></div>
+    <div class="letterbox-bar" id="bar-bottom"></div>
+    <div class="grain"></div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-30 px-6 md:px-10 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a
+          href="#home"
+          class="font-display text-2xl md:text-3xl tracking-widest"
+          style="color: var(--ivory)"
+          >KUYSCLARK <span style="color: var(--gold)">VISUALS</span></a
+        >
+
+        <div
+          class="hidden lg:flex items-center gap-8 text-sm"
+          style="color: var(--ivory)"
+        >
+          <a href="#home" class="gold-underline">Home</a>
+          <a href="#portfolio" class="gold-underline">Portfolio</a>
+          <a href="#services" class="gold-underline">Services</a>
+          <a href="#packages" class="gold-underline">Packages</a>
+          <a href="#about" class="gold-underline">About</a>
+          <a href="#testimonials" class="gold-underline">Testimonials</a>
+          <a href="#contact" class="gold-underline">Contact</a>
+        </div>
+
+        <a
+          href="#contact"
+          class="hidden lg:inline-block btn-gold text-xs px-6 py-3 rounded-full"
+          >Book Now</a
+        >
+
+        <button
+          id="menuBtn"
+          class="lg:hidden"
+          style="color: var(--ivory)"
+          aria-label="Open menu"
+        >
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="lg:hidden hidden mt-5 pb-4 flex flex-col gap-4 text-sm"
+        style="color: var(--ivory)"
+      >
+        <a href="#home">Home</a><a href="#portfolio">Portfolio</a
+        ><a href="#services">Services</a> <a href="#packages">Packages</a
+        ><a href="#about">About</a><a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a
+          href="#contact"
+          class="btn-gold text-center text-xs px-6 py-3 rounded-full mt-1"
+          >Book Now</a
+        >
+      </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center overflow-hidden"
+    >
+      <div class="aerial-bg">
+        <div class="horizon-line"></div>
+      </div>
+      <div
+        class="absolute inset-0"
+        style="
+          background: linear-gradient(
+            180deg,
+            rgba(4, 18, 15, 0.35) 0%,
+            rgba(4, 18, 15, 0.55) 60%,
+            rgba(4, 18, 15, 0.85) 100%
+          );
+        "
+      ></div>
+      <div id="particles" class="absolute inset-0 z-[1]"></div>
+
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-24 w-full"
+      >
+        <p
+          class="reveal font-script text-3xl md:text-4xl mb-4"
+          style="color: var(--gold-light)"
+        >
+          Every frame, a first impression.
+        </p>
+        <h1
+          class="reveal font-display text-white text-[13vw] leading-[0.95] md:text-[6.2vw]"
+          style="max-width: 20ch"
+        >
+          CINEMATIC STORIES THAT MAKE PEOPLE WANT TO VISIT.
+        </h1>
+        <p
+          class="reveal max-w-xl mt-6 text-base md:text-lg font-light"
+          style="color: rgba(248, 245, 238, 0.85)"
+        >
+          Premium promotional videos, drone cinematography, and visual
+          storytelling that help businesses attract more customers.
+        </p>
+
+        <div class="reveal flex flex-wrap gap-4 mt-10">
+          <a href="#portfolio" class="btn-gold px-8 py-4 rounded-full text-sm"
+            >View Portfolio</a
+          >
+          <a href="#packages" class="btn-outline px-8 py-4 rounded-full text-sm"
+            >Explore Packages</a
+          >
+          <a href="#contact" class="btn-outline px-8 py-4 rounded-full text-sm"
+            >Contact Me</a
+          >
+        </div>
+      </div>
+
+      <div
+        class="reveal absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        style="color: rgba(248, 245, 238, 0.6)"
+      >
+        <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+        <div class="w-px h-10 overflow-hidden">
+          <div
+            class="w-full h-full"
+            style="
+              background: var(--gold);
+              animation: scrollDown 1.8s ease-in-out infinite;
+            "
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- marquee strip -->
+    <div class="py-4 overflow-hidden" style="background: var(--forest)">
+      <div
+        class="marquee-track text-xs md:text-sm tracking-[0.3em] uppercase"
+        style="color: rgba(248, 245, 238, 0.7)"
+      >
+        <span class="px-8">Resorts</span><span class="px-8">•</span
+        ><span class="px-8">Hotels</span><span class="px-8">•</span>
+        <span class="px-8">Drone Cinematography</span><span class="px-8">•</span
+        ><span class="px-8">Prenup Films</span><span class="px-8">•</span>
+        <span class="px-8">Restaurants</span><span class="px-8">•</span
+        ><span class="px-8">Real Estate</span><span class="px-8">•</span>
+        <span class="px-8">Tourism</span><span class="px-8">•</span
+        ><span class="px-8">Commercial</span><span class="px-8">•</span>
+        <span class="px-8">Resorts</span><span class="px-8">•</span
+        ><span class="px-8">Hotels</span><span class="px-8">•</span>
+        <span class="px-8">Drone Cinematography</span><span class="px-8">•</span
+        ><span class="px-8">Prenup Films</span><span class="px-8">•</span>
+        <span class="px-8">Restaurants</span><span class="px-8">•</span
+        ><span class="px-8">Real Estate</span><span class="px-8">•</span>
+        <span class="px-8">Tourism</span><span class="px-8">•</span
+        ><span class="px-8">Commercial</span><span class="px-8">•</span>
+      </div>
+    </div>
+
+    <!-- ================= PORTFOLIO ================= -->
+    <section
+      id="portfolio"
+      class="py-28 px-6 md:px-10"
+      style="background: var(--ivory)"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12"
+        >
+          <div>
+            <p
+              class="text-xs tracking-[0.3em] uppercase mb-3"
+              style="color: var(--gold-dim)"
+            >
+              Selected Work
+            </p>
+            <h2
+              class="font-display text-5xl md:text-6xl"
+              style="color: var(--forest)"
+            >
+              The Portfolio
+            </h2>
+          </div>
+          <p
+            class="max-w-md text-sm font-light"
+            style="color: rgba(27, 27, 27, 0.6)"
+          >
+            Every project below is built the same way — a real place, a real
+            audience, and footage designed to make them book, reserve, or fall
+            in love at first frame.
+          </p>
+        </div>
+
+        <div class="reveal flex gap-3 flex-wrap mb-10" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="resorts">Resorts</button>
+          <button class="filter-btn" data-filter="hotels">Hotels</button>
+          <button class="filter-btn" data-filter="drone">Drone</button>
+          <button class="filter-btn" data-filter="prenup">Prenup</button>
+          <button class="filter-btn" data-filter="restaurants">
+            Restaurants
+          </button>
+          <button class="filter-btn" data-filter="commercial">
+            Commercial
+          </button>
+          <button class="filter-btn" data-filter="travel">Travel</button>
+        </div>
+
+        <div
+          id="portfolioGrid"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger"
+        >
+          <!-- cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- video modal -->
+    <div class="modal-video" id="videoModal">
+      <button
+        id="closeModal"
+        class="absolute top-6 right-6 md:top-10 md:right-10 text-white"
+        aria-label="Close"
+      >
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="max-w-3xl w-[90%] text-center">
+        <div
+          class="aspect-video rounded-sm overflow-hidden relative mb-6"
+          id="modalThumb"
+          style="background: linear-gradient(160deg, #16554a, #08211d 70%)"
+        >
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div
+              class="play-badge"
+              style="border-color: rgba(212, 175, 55, 0.7)"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="var(--gold)"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p
+          class="text-xs tracking-[0.3em] uppercase mb-2"
+          style="color: var(--gold)"
+          id="modalCategory"
+        >
+          Category
+        </p>
+        <h3
+          class="font-display text-3xl md:text-4xl text-white mb-3"
+          id="modalTitle"
+        >
+          Project Title
+        </h3>
+        <p
+          class="text-sm font-light max-w-lg mx-auto"
+          style="color: rgba(248, 245, 238, 0.75)"
+          id="modalDesc"
+        >
+          Description
+        </p>
+        <p class="text-xs mt-6" style="color: rgba(248, 245, 238, 0.4)">
+          Full reel available on request — this is a portfolio preview.
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="py-28 px-6 md:px-10" style="background: #fff">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-3"
+            style="color: var(--gold-dim)"
+          >
+            What I Do
+          </p>
+          <h2
+            class="font-display text-5xl md:text-6xl"
+            style="color: var(--forest)"
+          >
+            Services
+          </h2>
+          <p
+            class="mt-4 text-sm font-light"
+            style="color: rgba(27, 27, 27, 0.6)"
+          >
+            From first shot to final grade — everything a brand needs to look,
+            and be, unforgettable.
+          </p>
+        </div>
+
+        <div
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger"
+          id="servicesGrid"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ================= PACKAGES ================= -->
+    <section
+      id="packages"
+      class="py-28 px-6 md:px-10"
+      style="background: var(--ivory-dim)"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-3"
+            style="color: var(--gold-dim)"
+          >
+            Investment
+          </p>
+          <h2
+            class="font-display text-5xl md:text-6xl"
+            style="color: var(--forest)"
+          >
+            Packages
+          </h2>
+          <p
+            class="mt-4 text-sm font-light"
+            style="color: rgba(27, 27, 27, 0.6)"
+          >
+            Transparent pricing, built around what your brand actually needs.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+          <!-- Basic -->
+          <div class="reveal pkg-card rounded-sm p-9">
+            <p
+              class="text-xs tracking-[0.3em] uppercase mb-4"
+              style="color: var(--gold-dim)"
+            >
+              Basic
+            </p>
+            <h3 class="font-display text-4xl mb-1" style="color: var(--forest)">
+              ₱7,500
+            </h3>
+            <p class="text-xs mb-7" style="color: rgba(27, 27, 27, 0.5)">
+              per project
+            </p>
+            <ul class="space-y-3 text-sm font-light mb-9 check-dark">
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >30–45 second promotional video
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Drone shots
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Licensed music
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Professional color grading
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >1 revision
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Delivery in 6–8 days
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="block text-center border py-3.5 rounded-full text-sm"
+              style="border-color: var(--forest); color: var(--forest)"
+              >Choose Basic</a
+            >
+          </div>
+
+          <!-- Standard -->
+          <div
+            class="reveal pkg-featured rounded-sm p-9 lg:-translate-y-4 relative"
+          >
+            <span
+              class="absolute -top-3 left-1/2 -translate-x-1/2 btn-gold text-[10px] tracking-[0.2em] uppercase px-4 py-1.5 rounded-full"
+              >Most Popular</span
+            >
+            <p
+              class="text-xs tracking-[0.3em] uppercase mb-4"
+              style="color: var(--gold-light)"
+            >
+              Standard
+            </p>
+            <h3 class="font-display text-4xl mb-1 text-white">₱10,000</h3>
+            <p class="text-xs mb-7" style="color: rgba(248, 245, 238, 0.55)">
+              per project
+            </p>
+            <ul class="space-y-3 text-sm font-light mb-9 check-gold">
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >1–2 minute cinematic video
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >1 social media reel
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Drone footage
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Advanced color grading
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >AI voice-over
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >2 revisions
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Delivery in 9–12 days
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="block text-center btn-gold py-3.5 rounded-full text-sm"
+              >Choose Standard</a
+            >
+          </div>
+
+          <!-- Premium -->
+          <div
+            class="reveal pkg-card rounded-sm p-9"
+            style="
+              background: var(--forest-deep);
+              color: var(--ivory);
+              border-color: rgba(212, 175, 55, 0.25);
+            "
+          >
+            <p
+              class="text-xs tracking-[0.3em] uppercase mb-4"
+              style="color: var(--gold-light)"
+            >
+              Premium
+            </p>
+            <h3 class="font-display text-4xl mb-1 text-white">₱15,000</h3>
+            <p class="text-xs mb-7" style="color: rgba(248, 245, 238, 0.55)">
+              per project
+            </p>
+            <ul class="space-y-3 text-sm font-light mb-9 check-gold">
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >2–3 minute cinematic promo video
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >3 social media reels
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Professional script writing
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Advanced color grading + sound design
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Full drone coverage
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Voice-over + custom thumbnail
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Priority editing, 3 revisions
+              </li>
+              <li class="flex gap-3">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" /></svg
+                >Delivery in 9 business days
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="block text-center border py-3.5 rounded-full text-sm"
+              style="border-color: var(--gold); color: var(--gold-light)"
+              >Choose Premium</a
+            >
+          </div>
+        </div>
+
+        <!-- QUOTE CALCULATOR -->
+        <div class="reveal glass-panel rounded-sm p-8 md:p-12 mt-20">
+          <div
+            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10"
+          >
+            <div>
+              <p
+                class="text-xs tracking-[0.3em] uppercase mb-3"
+                style="color: var(--gold-dim)"
+              >
+                Not sure which package?
+              </p>
+              <h3
+                class="font-display text-4xl md:text-5xl"
+                style="color: var(--forest)"
+              >
+                Instant Quote Calculator
+              </h3>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-10">
+            <div class="space-y-8">
+              <div>
+                <p
+                  class="text-xs tracking-[0.2em] uppercase mb-3"
+                  style="color: var(--charcoal)"
+                >
+                  Business Type
+                </p>
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="bizType">
+                  <div class="calc-chip active" data-price="0">Resort</div>
+                  <div class="calc-chip" data-price="0">Hotel</div>
+                  <div class="calc-chip" data-price="-500">Restaurant</div>
+                  <div class="calc-chip" data-price="1000">Real Estate</div>
+                  <div class="calc-chip" data-price="1500">Prenup</div>
+                  <div class="calc-chip" data-price="500">Travel</div>
+                  <div class="calc-chip" data-price="-2000">Drone Only</div>
+                </div>
+              </div>
+
+              <div>
+                <p
+                  class="text-xs tracking-[0.2em] uppercase mb-3"
+                  style="color: var(--charcoal)"
+                >
+                  Hours of Shooting
+                </p>
+                <div class="grid grid-cols-4 gap-2" id="hours">
+                  <div class="calc-chip active" data-price="0">2 hrs</div>
+                  <div class="calc-chip" data-price="1200">4 hrs</div>
+                  <div class="calc-chip" data-price="2800">6 hrs</div>
+                  <div class="calc-chip" data-price="4500">Full day</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="toggle-row">
+                  <span class="text-sm font-light">Need Drone Footage?</span>
+                  <div class="switch on" data-price="0" id="tg-drone"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="text-sm font-light">Need AI Voice-over?</span>
+                  <div class="switch" data-price="800" id="tg-voice"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="text-sm font-light">Need an Extra Reel?</span>
+                  <div class="switch" data-price="1500" id="tg-reel"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="text-sm font-light"
+                    >Rush Editing (2–3 days)?</span
+                  >
+                  <div class="switch" data-price="2500" id="tg-rush"></div>
+                </div>
+                <div class="toggle-row" style="border-bottom: none">
+                  <span class="text-sm font-light"
+                    >Deliver Raw Footage too?</span
+                  >
+                  <div class="switch" data-price="1000" id="tg-raw"></div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex flex-col justify-between rounded-sm p-8"
+              style="background: var(--forest); color: var(--ivory)"
+            >
+              <div>
+                <p
+                  class="text-xs tracking-[0.3em] uppercase mb-3"
+                  style="color: var(--gold-light)"
+                >
+                  Estimated Investment
+                </p>
+                <p
+                  class="font-display text-6xl md:text-7xl mb-1"
+                  id="quotePrice"
+                >
+                  ₱7,500
+                </p>
+                <p class="text-xs" style="color: rgba(248, 245, 238, 0.55)">
+                  Final quote may vary based on location and shoot complexity.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                id="sendQuoteBtn"
+                class="btn-gold text-center py-4 rounded-full text-sm mt-10"
+                >Send My Quote</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-28 px-6 md:px-10" style="background: #fff">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal left order-2 lg:order-1">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-3"
+            style="color: var(--gold-dim)"
+          >
+            About Me
+          </p>
+          <h2
+            class="font-display text-5xl md:text-6xl mb-6"
+            style="color: var(--forest)"
+          >
+            Hi, I'm
+            <span
+              class="font-script text-6xl md:text-7xl"
+              style="color: var(--gold-dim)"
+              >KuysClark.</span
+            >
+          </h2>
+          <p
+            class="text-base font-light leading-relaxed mb-6"
+            style="color: rgba(27, 27, 27, 0.75)"
+          >
+            I create cinematic visuals that help brands tell unforgettable
+            stories. Every project starts the same way — understanding what
+            makes a place, a room, or a moment worth remembering, then building
+            the shot list, the color palette, and the sound around that single
+            truth.
+          </p>
+          <p
+            class="text-sm font-light leading-relaxed mb-10"
+            style="color: rgba(27, 27, 27, 0.6)"
+          >
+            From resorts along the coastline to intimate prenup films, my work
+            is built on one belief: a video shouldn't just show a place — it
+            should make someone feel like they're already there.
+          </p>
+
+          <div class="grid grid-cols-3 gap-6 mb-10">
+            <div>
+              <p class="font-display text-4xl" style="color: var(--forest)">
+                120+
+              </p>
+              <p class="text-xs mt-1" style="color: rgba(27, 27, 27, 0.55)">
+                Projects Delivered
+              </p>
+            </div>
+            <div>
+              <p class="font-display text-4xl" style="color: var(--forest)">
+                40+
+              </p>
+              <p class="text-xs mt-1" style="color: rgba(27, 27, 27, 0.55)">
+                Resorts &amp; Hotels
+              </p>
+            </div>
+            <div>
+              <p class="font-display text-4xl" style="color: var(--forest)">
+                5+
+              </p>
+              <p class="text-xs mt-1" style="color: rgba(27, 27, 27, 0.55)">
+                Years Behind the Lens
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4" id="timeline">
+            <div class="flex gap-4">
+              <span
+                class="text-xs w-16 shrink-0 pt-0.5"
+                style="color: var(--gold-dim)"
+                >2021</span
+              >
+              <p
+                class="text-sm font-light"
+                style="color: rgba(27, 27, 27, 0.7)"
+              >
+                Started shooting real estate and travel reels part-time.
+              </p>
+            </div>
+            <div class="flex gap-4">
+              <span
+                class="text-xs w-16 shrink-0 pt-0.5"
+                style="color: var(--gold-dim)"
+                >2022</span
+              >
+              <p
+                class="text-sm font-light"
+                style="color: rgba(27, 27, 27, 0.7)"
+              >
+                Certified drone pilot; first resort marketing campaign.
+              </p>
+            </div>
+            <div class="flex gap-4">
+              <span
+                class="text-xs w-16 shrink-0 pt-0.5"
+                style="color: var(--gold-dim)"
+                >2024</span
+              >
+              <p
+                class="text-sm font-light"
+                style="color: rgba(27, 27, 27, 0.7)"
+              >
+                Launched KuysClark Visuals full-time; added AI voice-over &amp;
+                script writing.
+              </p>
+            </div>
+            <div class="flex gap-4">
+              <span
+                class="text-xs w-16 shrink-0 pt-0.5"
+                style="color: var(--gold-dim)"
+                >2026</span
+              >
+              <p
+                class="text-sm font-light"
+                style="color: rgba(27, 27, 27, 0.7)"
+              >
+                Working with hotel groups and tourism boards on multi-video
+                campaigns.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal right order-1 lg:order-2 grid grid-cols-2 gap-4">
+          <div class="photo-frame aspect-[3/4] col-span-1 flex items-end p-5">
+            <div class="frame-tex"></div>
+            <p
+              class="relative text-xs tracking-widest uppercase"
+              style="color: var(--gold-light)"
+            >
+              Portrait
+            </p>
+          </div>
+          <div
+            class="photo-frame aspect-square col-span-1 flex items-end p-5 mt-10"
+          >
+            <div class="frame-tex"></div>
+            <p
+              class="relative text-xs tracking-widest uppercase"
+              style="color: var(--gold-light)"
+            >
+              Aerial / Drone
+            </p>
+          </div>
+          <div class="photo-frame aspect-square col-span-1 flex items-end p-5">
+            <div class="frame-tex"></div>
+            <p
+              class="relative text-xs tracking-widest uppercase"
+              style="color: var(--gold-light)"
+            >
+              Behind the Scenes
+            </p>
+          </div>
+          <div
+            class="photo-frame aspect-[3/4] col-span-1 flex items-end p-5 -mt-10"
+          >
+            <div class="frame-tex"></div>
+            <p
+              class="relative text-xs tracking-widest uppercase"
+              style="color: var(--gold-light)"
+            >
+              Editing Suite
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EQUIPMENT ================= -->
+    <section class="py-28 px-6 md:px-10" style="background: var(--ivory-dim)">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-16">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-3"
+            style="color: var(--gold-dim)"
+          >
+            The Kit
+          </p>
+          <h2
+            class="font-display text-5xl md:text-6xl"
+            style="color: var(--forest)"
+          >
+            Equipment
+          </h2>
+        </div>
+        <div
+          class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger"
+          id="equipGrid"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section
+      id="testimonials"
+      class="py-28 px-6 md:px-10 relative overflow-hidden"
+      style="background: var(--forest)"
+    >
+      <div
+        class="absolute inset-0 opacity-40"
+        style="
+          background: radial-gradient(
+            ellipse 70% 60% at 20% 20%,
+            rgba(212, 175, 55, 0.15),
+            transparent 60%
+          );
+        "
+      ></div>
+      <div class="max-w-3xl mx-auto text-center relative">
+        <p
+          class="reveal text-xs tracking-[0.3em] uppercase mb-3"
+          style="color: var(--gold-light)"
+        >
+          Client Words
+        </p>
+        <h2 class="reveal font-display text-5xl md:text-6xl text-white mb-14">
+          Testimonials
+        </h2>
+
+        <div id="testiWrap" class="min-h-[220px]">
+          <div class="testi-slide active">
+            <p
+              class="text-2xl md:text-3xl font-script mb-6"
+              style="color: var(--gold-light)"
+            >
+              ★★★★★
+            </p>
+            <p
+              class="font-display text-2xl md:text-3xl text-white leading-snug mb-6"
+            >
+              "The promotional video exceeded our expectations."
+            </p>
+            <p
+              class="text-xs tracking-[0.2em] uppercase"
+              style="color: rgba(248, 245, 238, 0.55)"
+            >
+              Resort Owner, Panglao
+            </p>
+          </div>
+          <div class="testi-slide">
+            <p
+              class="text-2xl md:text-3xl font-script mb-6"
+              style="color: var(--gold-light)"
+            >
+              ★★★★★
+            </p>
+            <p
+              class="font-display text-2xl md:text-3xl text-white leading-snug mb-6"
+            >
+              "Our bookings increased after publishing the video."
+            </p>
+            <p
+              class="text-xs tracking-[0.2em] uppercase"
+              style="color: rgba(248, 245, 238, 0.55)"
+            >
+              Hotel Marketing Manager
+            </p>
+          </div>
+          <div class="testi-slide">
+            <p
+              class="text-2xl md:text-3xl font-script mb-6"
+              style="color: var(--gold-light)"
+            >
+              ★★★★★
+            </p>
+            <p
+              class="font-display text-2xl md:text-3xl text-white leading-snug mb-6"
+            >
+              "Professional from start to finish."
+            </p>
+            <p
+              class="text-xs tracking-[0.2em] uppercase"
+              style="color: rgba(248, 245, 238, 0.55)"
+            >
+              Restaurant Owner
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-2 mt-10" id="testiDots"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section
+      id="contact"
+      class="py-28 px-6 md:px-10"
+      style="background: var(--forest-deep)"
+    >
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16">
+        <div class="reveal left">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-3"
+            style="color: var(--gold-light)"
+          >
+            Let's Talk
+          </p>
+          <h2 class="font-display text-5xl md:text-6xl text-white mb-6">
+            Start Your Story
+          </h2>
+          <p
+            class="text-sm font-light leading-relaxed mb-10"
+            style="color: rgba(248, 245, 238, 0.65)"
+          >
+            Tell me about your business and what you'd like people to feel when
+            they see it. I'll follow up with a tailored quote within 24 hours.
+          </p>
+
+          <div class="space-y-4 mb-10">
+            <p class="text-sm" style="color: rgba(248, 245, 238, 0.8)">
+              hello@kuysclarkvisuals.com
+            </p>
+            <p class="text-sm" style="color: rgba(248, 245, 238, 0.8)">
+              Based in the Philippines — available for travel
+            </p>
+          </div>
+
+          <div class="flex gap-3">
+            <a
+              href="#"
+              class="social-icon"
+              aria-label="Messenger"
+              style="color: var(--ivory)"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.8 7.2V22l3.5-1.9c1 .3 2.1.4 3.2.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              aria-label="Facebook"
+              style="color: var(--ivory)"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.5.5-1 1-1z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              aria-label="Instagram"
+              style="color: var(--ivory)"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              aria-label="TikTok"
+              style="color: var(--ivory)"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5c.2 0 .5 0 .7.05V8a6 6 0 1 0 5.8 6V8.5a6.4 6.4 0 0 0 3.5 1V6.5A4.5 4.5 0 0 1 16.5 2H14z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              aria-label="Email"
+              style="color: var(--ivory)"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" /></svg
+            ></a>
+          </div>
+        </div>
+
+        <form class="reveal right" id="contactForm">
+          <div class="grid sm:grid-cols-2 gap-x-6">
+            <input
+              class="field-input"
+              placeholder="Name"
+              required
+              name="name"
+            />
+            <input
+              class="field-input"
+              placeholder="Email"
+              type="email"
+              required
+              name="email"
+            />
+            <input class="field-input" placeholder="Phone" name="phone" />
+            <input
+              class="field-input"
+              placeholder="Business Name"
+              name="business"
+            />
+          </div>
+          <select class="field-input mt-6" name="package">
+            <option value="" style="color: #1b1b1b">
+              Package Interested In
+            </option>
+            <option style="color: #1b1b1b">Basic — ₱7,500</option>
+            <option style="color: #1b1b1b">Standard — ₱10,000</option>
+            <option style="color: #1b1b1b">Premium — ₱15,000</option>
+            <option style="color: #1b1b1b">Not Sure Yet</option>
+          </select>
+          <textarea
+            class="field-input mt-6"
+            rows="4"
+            placeholder="Tell me about your project"
+            name="message"
+          ></textarea>
+          <button
+            type="submit"
+            class="btn-gold w-full py-4 rounded-full text-sm mt-8"
+          >
+            Send Inquiry
+          </button>
+          <p
+            class="text-xs mt-4 hidden"
+            id="formSuccess"
+            style="color: var(--gold-light)"
+          >
+            Thank you — your inquiry has been received. I'll be in touch within
+            24 hours.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="pt-20 pb-8 px-6 md:px-10" style="background: #06110e">
+      <div
+        class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 border-b pb-14"
+        style="border-color: rgba(248, 245, 238, 0.1)"
+      >
+        <div>
+          <p
+            class="font-display text-2xl tracking-widest mb-4"
+            style="color: var(--ivory)"
+          >
+            KUYSCLARK <span style="color: var(--gold)">VISUALS</span>
+          </p>
+          <p
+            class="text-xs font-light leading-relaxed"
+            style="color: rgba(248, 245, 238, 0.5)"
+          >
+            Cinematic stories that make people want to visit.
+          </p>
+        </div>
+        <div>
+          <p
+            class="text-xs tracking-[0.2em] uppercase mb-4"
+            style="color: var(--gold-light)"
+          >
+            Navigate
+          </p>
+          <div
+            class="flex flex-col gap-2 text-sm font-light"
+            style="color: rgba(248, 245, 238, 0.6)"
+          >
+            <a href="#home">Home</a><a href="#portfolio">Portfolio</a
+            ><a href="#about">About</a><a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p
+            class="text-xs tracking-[0.2em] uppercase mb-4"
+            style="color: var(--gold-light)"
+          >
+            Services
+          </p>
+          <div
+            class="flex flex-col gap-2 text-sm font-light"
+            style="color: rgba(248, 245, 238, 0.6)"
+          >
+            <span>Drone Cinematography</span><span>Resort Marketing</span
+            ><span>Prenup Films</span><span>Video Editing</span>
+          </div>
+        </div>
+        <div>
+          <p
+            class="text-xs tracking-[0.2em] uppercase mb-4"
+            style="color: var(--gold-light)"
+          >
+            Follow
+          </p>
+          <div class="flex gap-3">
+            <a
+              href="#"
+              class="social-icon"
+              style="color: var(--ivory); width: 38px; height: 38px"
+              ><svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              style="color: var(--ivory); width: 38px; height: 38px"
+              ><svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.5.5-1 1-1z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="social-icon"
+              style="color: var(--ivory); width: 38px; height: 38px"
+              ><svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5c.2 0 .5 0 .7.05V8a6 6 0 1 0 5.8 6V8.5a6.4 6.4 0 0 0 3.5 1V6.5A4.5 4.5 0 0 1 16.5 2H14z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+      <p
+        class="text-center text-xs mt-8"
+        style="color: rgba(248, 245, 238, 0.35)"
+      >
+        © 2026 KuysClark Visuals. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
