@@ -1,78 +1,49 @@
 // ---------- Data ----------
-const portfolioData = [
-  {
-    cat: "resorts",
-    label: "Resorts",
-    title: "Coastal Escape — Bohol",
-    desc: "A 60-second promotional film for a beachfront resort, built around golden-hour drone passes and quiet arrival moments.",
-    from: "#1C5C4E",
-    to: "#08211D",
-  },
-  {
-    cat: "hotels",
-    label: "Hotels",
-    title: "Skyline Suites",
-    desc: "A cinematic walkthrough highlighting a boutique hotel's rooms, rooftop bar, and skyline views.",
-    from: "#123F35",
-    to: "#0A2822",
-  },
-  {
-    cat: "drone",
-    label: "Drone",
-    title: "Above the Reef",
-    desc: "Pure aerial cinematography over reef and coastline, shot for a tourism board campaign.",
-    from: "#16554A",
-    to: "#04120F",
-  },
-  {
-    cat: "prenup",
-    label: "Prenup",
-    title: "Mara &amp; Dane",
-    desc: "A DIY-style prenup film following a couple through their favorite places, edited with a warm, romantic grade.",
-    from: "#1C5C4E",
-    to: "#123F35",
-  },
-  {
-    cat: "restaurants",
-    label: "Restaurants",
-    title: "Casa Umami",
-    desc: "A sizzling, appetite-driven reel for a restaurant's new tasting menu launch.",
-    from: "#0F3D36",
-    to: "#08211D",
-  },
-  {
-    cat: "commercial",
-    label: "Commercial",
-    title: "Northline Coffee",
-    desc: "A brand commercial blending product macro shots with lifestyle footage for a local coffee brand.",
-    from: "#123F35",
-    to: "#1C5C4E",
-  },
-  {
-    cat: "travel",
-    label: "Travel",
-    title: "Islands, Slowly",
-    desc: "A tourism-board travel film capturing island-hopping culture across the Visayas.",
-    from: "#08211D",
-    to: "#16554A",
-  },
-  {
-    cat: "resorts",
-    label: "Resorts",
-    title: "The Terraces Resort",
-    desc: "Full resort marketing package: promo video, 3 reels, and drone stills for seasonal campaigns.",
-    from: "#0A2822",
-    to: "#1C5C4E",
-  },
-  {
-    cat: "hotels",
-    label: "Hotels",
-    title: "Marea Boutique Hotel",
-    desc: "An intimate hotel promo focused on texture, light, and quiet luxury details.",
-    from: "#123F35",
-    to: "#04120F",
-  },
-];
+const tiktokPortfolio = window.tiktokPortfolio || {
+  videos: {},
+};
+
+function getTikTokVideoId(videoUrl) {
+  const match = String(videoUrl || "").match(/\/video\/(\d+)/);
+  return match ? match[1] : "";
+}
+
+const portfolioData = Object.entries(tiktokPortfolio.videos).map(
+  ([videoKey, video]) => ({
+    videoKey,
+    ...video,
+    tikTokId: getTikTokVideoId(video.tikTokUrl),
+  }),
+);
+const tiktokMetadataCache = new Map();
+
+function getTikTokVideoUrl(video) {
+  return video.tikTokUrl || "";
+}
+
+function getTikTokMetadata(video) {
+  const videoUrl = getTikTokVideoUrl(video);
+  if (!videoUrl) return Promise.resolve(null);
+  if (tiktokMetadataCache.has(videoUrl)) {
+    return tiktokMetadataCache.get(videoUrl);
+  }
+
+  const request = fetch(
+    `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`,
+  )
+    .then((response) => {
+      if (!response.ok) throw new Error(`TikTok oEmbed: ${response.status}`);
+      return response.json();
+    })
+    .then((metadata) => (metadata.thumbnail_url ? metadata : null))
+    .catch((error) => {
+      console.warn("TikTok preview could not be loaded.", error);
+      return null;
+    });
+
+  tiktokMetadataCache.set(videoUrl, request);
+  return request;
+}
 
 const servicesData = [
   {
@@ -174,11 +145,22 @@ function renderPortfolio(filter) {
     (p) => filter === "all" || p.cat === filter,
   );
   items.forEach((p, i) => {
-    const card = document.createElement("div");
+    const card = document.createElement("button");
+    const titleText = p.title.replaceAll("&amp;", "&");
+    card.type = "button";
     card.className = "film-card reveal scale aspect-[4/5] cursor-pointer";
     card.style.setProperty("--i", i);
+    card.dataset.video = p.videoKey;
+    card.setAttribute("aria-label", `Watch ${titleText}`);
     card.innerHTML = `
       <div class="cat-glow" style="background:linear-gradient(155deg, ${p.from}, ${p.to} 75%)"></div>
+      <img class="film-thumbnail" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="thumbnail-fallback" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M3 7h11v10H3zM14 10l7-3v10l-7-3z"/>
+        </svg>
+        <span>TikTok video preview</span>
+      </div>
       <div class="grain-tex"></div>
       <div class="frame"></div>
       <div class="content h-full flex flex-col justify-between p-6">
@@ -192,8 +174,24 @@ function renderPortfolio(filter) {
           </div>
         </div>
       </div>`;
-    card.addEventListener("click", () => openModal(p));
+    card.addEventListener("click", () => openModal(p, card));
     grid.appendChild(card);
+
+    const thumbnail = card.querySelector(".film-thumbnail");
+    getTikTokMetadata(p).then((metadata) => {
+      if (!metadata || !thumbnail || !card.isConnected) return;
+      thumbnail.addEventListener(
+        "load",
+        () => card.classList.add("has-thumbnail"),
+        { once: true },
+      );
+      thumbnail.addEventListener(
+        "error",
+        () => card.classList.add("thumbnail-unavailable"),
+        { once: true },
+      );
+      thumbnail.src = metadata.thumbnail_url;
+    });
   });
   observeReveals();
 }
@@ -214,24 +212,69 @@ if (filterBar) {
 
 // ---------- Modal ----------
 const modal = document.getElementById("videoModal");
-function openModal(p) {
-  const modalThumb = document.getElementById("modalThumb");
+let lastModalTrigger = null;
+
+function openModal(p, trigger) {
+  const tiktokContainer = document.getElementById("tiktokContainer");
   const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
   const modalDesc = document.getElementById("modalDesc");
-  if (!modal || !modalThumb || !modalCategory || !modalTitle || !modalDesc)
+  if (!modal || !tiktokContainer || !modalCategory || !modalTitle || !modalDesc)
     return;
-  modalThumb.style.background = `linear-gradient(155deg, ${p.from}, ${p.to} 75%)`;
+
+  const titleText = p.title.replaceAll("&amp;", "&");
+  const playerShell = document.createElement("div");
+  const loadingMessage = document.createElement("div");
+  const player = document.createElement("iframe");
+  const externalLink = document.createElement("a");
+
+  playerShell.className = "tiktok-player-shell";
+  loadingMessage.className = "tiktok-player-loading";
+  loadingMessage.innerHTML = '<span class="tiktok-spinner"></span><span>Loading video…</span>';
+
+  player.className = "tiktok-player";
+  player.src = `https://www.tiktok.com/player/v1/${p.tikTokId}?autoplay=0&controls=1&music_info=1&description=1&rel=0`;
+  player.title = `TikTok video: ${titleText}`;
+  player.allow = "encrypted-media; fullscreen; picture-in-picture";
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.setAttribute("allowfullscreen", "");
+  player.addEventListener("load", () => playerShell.classList.add("is-loaded"));
+
+  externalLink.className = "tiktok-external-link";
+  externalLink.href = getTikTokVideoUrl(p);
+  externalLink.target = "_blank";
+  externalLink.rel = "noopener noreferrer";
+  externalLink.textContent = "Watch on TikTok ↗";
+
+  playerShell.append(loadingMessage, player);
+  tiktokContainer.replaceChildren(playerShell, externalLink);
   modalCategory.textContent = p.label;
-  modalTitle.textContent = p.title;
+  modalTitle.textContent = titleText;
   modalDesc.textContent = p.desc;
+  lastModalTrigger = trigger || document.activeElement;
   modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  document.getElementById("closeModal")?.focus();
 }
+
+function closeVideoModal() {
+  if (!modal || !modal.classList.contains("open")) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  document.getElementById("tiktokContainer")?.replaceChildren();
+  if (lastModalTrigger instanceof HTMLElement) lastModalTrigger.focus();
+}
+
 const closeModal = document.getElementById("closeModal");
 if (closeModal && modal) {
-  closeModal.addEventListener("click", () => modal.classList.remove("open"));
+  closeModal.addEventListener("click", closeVideoModal);
   modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("open");
+    if (e.target === modal) closeVideoModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeVideoModal();
   });
 }
 
@@ -270,12 +313,38 @@ if (equipGrid) {
   });
 }
 
-// ---------- Nav scroll ----------
+// ---------- Nav scroll & active tracker ----------
 const nav = document.getElementById("navbar");
 if (nav) {
   window.addEventListener("scroll", () => {
     nav.classList.toggle("solid", window.scrollY > 60);
   });
+}
+
+// Track active section in navbar
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll("nav a[href^='#']");
+
+if (sections.length && navLinks.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const currentId = entry.target.id;
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href === `#${currentId}`) {
+              link.classList.add("active");
+            } else {
+              link.classList.remove("active");
+            }
+          });
+        }
+      });
+    },
+    { threshold: 0.3 },
+  );
+  sections.forEach((section) => sectionObserver.observe(section));
 }
 
 // ---------- Mobile menu ----------

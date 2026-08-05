@@ -116,36 +116,60 @@
       <div
         class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-24 w-full"
       >
-        <p
-          class="reveal font-script text-3xl md:text-4xl mb-4"
-          style="color: var(--gold-light)"
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 lg:gap-16"
         >
-          Every frame, a first impression.
-        </p>
-        <h1
-          class="reveal font-display text-white text-[13vw] leading-[0.95] md:text-[6.2vw]"
-          style="max-width: 20ch"
-        >
-          CINEMATIC STORIES THAT MAKE PEOPLE WANT TO VISIT.
-        </h1>
-        <p
-          class="reveal max-w-xl mt-6 text-base md:text-lg font-light"
-          style="color: rgba(248, 245, 238, 0.85)"
-        >
-          Premium promotional videos, drone cinematography, and visual
-          storytelling that help businesses attract more customers.
-        </p>
+          <div class="max-w-3xl">
+            <p
+              class="reveal font-script text-3xl md:text-4xl mb-4"
+              style="color: var(--gold-light)"
+            >
+              Every frame, a first impression.
+            </p>
+            <h1
+              class="reveal font-display text-white text-[13vw] leading-[0.95] md:text-[6.2vw]"
+              style="max-width: 20ch"
+            >
+              CINEMATIC STORIES THAT MAKE PEOPLE WANT TO VISIT.
+            </h1>
+            <p
+              class="reveal max-w-xl mt-6 text-base md:text-lg font-light"
+              style="color: rgba(248, 245, 238, 0.85)"
+            >
+              Premium promotional videos, drone cinematography, and visual
+              storytelling that help businesses attract more customers.
+            </p>
 
-        <div class="reveal flex flex-wrap gap-4 mt-10">
-          <a href="#portfolio" class="btn-gold px-8 py-4 rounded-full text-sm"
-            >View Portfolio</a
+            <div class="reveal flex flex-wrap gap-4 mt-10">
+              <a
+                href="#portfolio"
+                class="btn-gold px-8 py-4 rounded-full text-sm"
+                >View Portfolio</a
+              >
+              <a
+                href="#packages"
+                class="btn-outline px-8 py-4 rounded-full text-sm"
+                >Explore Packages</a
+              >
+              <a
+                href="#contact"
+                class="btn-outline px-8 py-4 rounded-full text-sm"
+                >Contact Me</a
+              >
+            </div>
+          </div>
+
+          <div
+            class="reveal hero-visual w-full max-w-[420px] lg:w-[34vw] lg:max-w-[460px] mx-auto lg:mx-0"
           >
-          <a href="#packages" class="btn-outline px-8 py-4 rounded-full text-sm"
-            >Explore Packages</a
-          >
-          <a href="#contact" class="btn-outline px-8 py-4 rounded-full text-sm"
-            >Contact Me</a
-          >
+            <div class="hero-image-shell">
+              <div class="hero-image-edge"></div>
+              <img
+                src="assets/kuys_prof.png"
+                alt="Featured portrait for the Kuys Clark hero section"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -250,10 +274,18 @@
     </section>
 
     <!-- video modal -->
-    <div class="modal-video" id="videoModal">
+    <div
+      class="modal-video"
+      id="videoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalDesc"
+    >
       <button
         id="closeModal"
-        class="absolute top-6 right-6 md:top-10 md:right-10 text-white"
+        class="absolute top-6 right-6 md:top-10 md:right-10 text-white z-50"
         aria-label="Close"
       >
         <svg
@@ -267,51 +299,34 @@
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
-      <div class="max-w-3xl w-[90%] text-center">
-        <div
-          class="aspect-video rounded-sm overflow-hidden relative mb-6"
-          id="modalThumb"
-          style="background: linear-gradient(160deg, #16554a, #08211d 70%)"
-        >
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div
-              class="play-badge"
-              style="border-color: rgba(212, 175, 55, 0.7)"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="var(--gold)"
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </div>
-          </div>
+      <div
+        class="modal-video-panel max-w-3xl w-[90%] flex flex-col items-center gap-6"
+      >
+        <div id="tiktokContainer" class="w-full flex justify-center">
+          <!-- TikTok player will be injected here -->
         </div>
-        <p
-          class="text-xs tracking-[0.3em] uppercase mb-2"
-          style="color: var(--gold)"
-          id="modalCategory"
-        >
-          Category
-        </p>
-        <h3
-          class="font-display text-3xl md:text-4xl text-white mb-3"
-          id="modalTitle"
-        >
-          Project Title
-        </h3>
-        <p
-          class="text-sm font-light max-w-lg mx-auto"
-          style="color: rgba(248, 245, 238, 0.75)"
-          id="modalDesc"
-        >
-          Description
-        </p>
-        <p class="text-xs mt-6" style="color: rgba(248, 245, 238, 0.4)">
-          Full reel available on request — this is a portfolio preview.
-        </p>
+        <div class="text-center w-full">
+          <p
+            class="text-xs tracking-[0.3em] uppercase mb-2"
+            style="color: var(--gold)"
+            id="modalCategory"
+          >
+            Category
+          </p>
+          <h3
+            class="font-display text-3xl md:text-4xl text-white mb-3"
+            id="modalTitle"
+          >
+            Project Title
+          </h3>
+          <p
+            class="text-sm font-light max-w-lg mx-auto"
+            style="color: rgba(248, 245, 238, 0.75)"
+            id="modalDesc"
+          >
+            Description
+          </p>
+        </div>
       </div>
     </div>
 
@@ -1383,6 +1398,7 @@
       </p>
     </footer>
 
+    <script src="videos.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
